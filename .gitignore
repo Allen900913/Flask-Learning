@@ -1,0 +1,31 @@
+*.json
+# 1. Python 自動產生的暫存檔
+__pycache__/
+*.py[cod]
+*.pyo
+
+# 2. VS Code 設定（如果有 .vscode）
+.vscode/
+
+# 3. 虛擬環境（例如 venv、env、.venv）
+venv/
+env/
+.venv/
+flask_env/
+
+# 4. 機密或環境設定（instance/ 通常用來放 config.py 或 app.db）
+instance/
+*.env
+*.secret
+*.key
+
+# 5. 資料庫檔案（若有）
+*.sqlite3
+*.db
+
+# 6. 系統檔
+.DS_Store
+Thumbs.db
+
+# 7. 日誌或快照
+*.log

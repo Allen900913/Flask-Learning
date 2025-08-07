@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <title>Flask API 測試</title>
+</head>
+<body>
+    <h2>新增 AppInfo</h2>
+    <p>名稱: <input type="text" id="name"></p>
+    <p>版本: <input type="text" id="version"></p>
+    <p>作者: <input type="text" id="author"></p>
+    <p>備註: <input type="text" id="remark"></p>
+    <button id="submit">送出</button>
+
+    <h3>回應結果：</h3>
+    <pre id="response"></pre>
+
+    <script>
+        $(document).ready(function(){
+            $("#submit").click(function(){
+                var data = {
+                    name: $("#name").val(),
+                    version: $("#version").val(),
+                    author: $("#author").val(),
+                    remark: $("#remark").val()
+                };
+
+                $.ajax({
+                    url: "/apps",  // Flask API 路徑
+                    type: "POST",
+                    contentType: "application/json",
+                    data: data,  // 轉成 JSON 格式
+                    success: function(response){
+                        $("#response").text(JSON.stringify(response, null, 2));
+                    },
+                    error: function(xhr){
+                        alert("請求失敗！");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

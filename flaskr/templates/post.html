@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>發表文章</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <h2>發表文章</h2>
+    <form method="POST">
+        <input type="text" name="username" placeholder="使用者名稱" required>
+        <input type="text" name="title" placeholder="標題" required>
+        <textarea name="body" placeholder="文章內容" required></textarea>
+        <button type="submit">發表</button>
+    </form>
+</body>
+</html>

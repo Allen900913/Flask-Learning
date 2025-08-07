@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>首頁</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>所有文章</h1>
+    {% for post in posts %}
+        <div>
+            <h2>{{ post.title }}</h2>
+            <p>{{ post.body }}</p>
+            <small>作者: {{ post.author.username }} | 時間: {{ post.created_at }}</small>
+        </div>
+        <hr>
+    {% endfor %}
+</body>
+</html>
